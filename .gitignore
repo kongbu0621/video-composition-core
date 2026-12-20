@@ -1,0 +1,17 @@
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+node_modules/
+*.tgz
+output/
+local/
+assets-local/
+demo-*/
+.compose-*/
+*.mp4
+*.wav
+*.safetensors
+*.ckpt
+*.pt

@@ -1,0 +1,22 @@
+{
+  "name": "video-composition-core",
+  "description": "视频合成、音轨、字幕、编码",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "exports": "./compose.mjs",
+  "files": [
+    "compose.mjs",
+    "demo.mjs",
+    "docs/"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check compose.mjs && node --check demo.mjs && node demo.mjs",
+    "test": "node demo.mjs",
+    "demo": "node demo.mjs",
+    "test:long": "node demo.mjs --long"
+  }
+}

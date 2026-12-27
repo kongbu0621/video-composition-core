@@ -2,6 +2,10 @@
 
 接收已排好时间的图片和视频、已混好的音轨以及可选字幕，生成本地 MP4。它可以作为纯命令行工具运行，也可从 Node.js 脚本调用。演示全部离线，素材由本机生成。演示音频为测试音，播放时请先调低音量。
 
+**接入提案 · 静动衔接与定长片段**　[需求](docs/requirements.md#静动衔接与定长片段) · [架构](docs/architecture.md#静动衔接与定长片段) · [实施与验收](docs/implementation.md#静动衔接与定长片段)。沿用现有接口，新增场景待验证。
+
+**下一阶段设计 · 成片字幕回读与切点验证**　[需求](docs/requirements.md#下一阶段需求) · [架构](docs/architecture.md#下一阶段架构) · [实施与验收](docs/implementation.md#下一阶段实施与验收)。提案中的新接口尚未发布。
+
 ## 快速验证
 
 本原型在 Linux、Node.js 24.24.0、FFmpeg 和 ffprobe 7.1.6 上验证。ffmpeg 和 ffprobe 需在 PATH 中，FFmpeg 需具备 lavfi、PNG、libx264、AAC、SRT 和 mov_text 支持。输出目录需支持硬链接。没有第三方 npm 依赖。
@@ -35,7 +39,7 @@ const result = compose({
 console.log(result)
 ```
 
-上例需自行准备图片和恰好 3 秒的 PCM s16le WAV。需要字幕时增加 subtitles 字段，值为本地 UTF-8 SRT 文件路径。按顺序提供数字序号、标准毫秒时间码和文本，不能重叠或越过片尾。按顺序提供数字序号、标准毫秒时间码和文本，不能重叠或越过片尾。
+上例需自行准备图片和恰好 3 秒的 PCM s16le WAV。需要字幕时增加 subtitles 字段，值为本地 UTF-8 SRT 文件路径。按顺序提供数字序号、标准毫秒时间码和文本，不能重叠或越过片尾。
 
 | 输入 | 限制 |
 |---|---|
@@ -54,7 +58,5 @@ console.log(result)
 原型在同一输出目录创建临时文件，检查视频帧数、尺寸、轨道长度、音视频解码和可选字幕轨，再以硬链接创建最终文件。音频封装时间允许小于 40 毫秒的误差。输出检查不能证明每个镜头内容正确、每句字幕同步或每段素材获得了使用授权。
 
 包中只有原型源码及用法，未随附 FFmpeg、模型、私有素材或账号配置。没有预设开源许可，也没有发布至注册表。
-
-[需求](docs/requirements.md) · [架构与接口](docs/architecture.md) · [实施与验收](docs/implementation.md) · [建仓依据](docs/formation.md)
 
 [需求](docs/requirements.md) · [架构与接口](docs/architecture.md) · [实施与验收](docs/implementation.md) · [建仓依据](docs/formation.md)
